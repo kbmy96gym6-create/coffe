@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Vamos por un café? ☕</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+            background-color: #FFF0F5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            overflow: hidden;
+        }
+        .pantalla-completa {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(212, 143, 156, 0.25);
+            padding: 40px 30px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #E6C575;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .bloque-intro { position: relative; z-index: 2; }
+        .icono-intro { font-size: 50px; margin-bottom: 20px; animation: latido 1.5s infinite; }
+        .btn-abrir {
+            background: linear-gradient(135deg, #E6C575, #BF953F);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(191, 149, 63, 0.4);
+            transition: transform 0.2s;
+        }
+        .btn-abrir:hover { transform: scale(1.05); }
+
+        .tarjeta {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(212, 143, 156, 0.25);
+            padding: 40px 30px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #E6C575;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .linea-dorada {
+            position: absolute;
+            background: linear-gradient(45deg, #BF953F, #FCF6BA, #B38728, #FBF5B7);
+            opacity: 0.4;
+            z-index: 1;
+        }
+        .l1 { width: 150px; height: 4px; top: 20px; left: -30px; transform: rotate(35deg); }
+        .l2 { width: 200px; height: 4px; bottom: 30px; right: -50px; transform: rotate(-25deg); }
+        
+        .contenido { position: relative; z-index: 2; }
+        .icono-principal { font-size: 45px; margin-bottom: 15px; }
+        .icono-exito { font-size: 55px; animation: latido 1.5s infinite; }
+        
+        h1, h2 { color: #634832; font-size: 28px; margin-top: 0; }
+        .subtitulo { color: #8A6F6E; font-size: 18px; margin-bottom: 25px; }
+        .subtitulo-final { 
+            color: #8A6F6E; 
+            font-size: 18px; 
+            line-height: 1.6; 
+            margin-top: 15px;
+            animation: aparecerSuave 1s ease-in-out forwards;
+        }
+        
+        .zona-interactiva { position: relative; height: 120px; margin-top: 20px; }
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+        }
+        .btn-si {
+            background: linear-gradient(135deg, #F3A0B1, #E37D93);
+            color: white;
+            left: 20px;
+            top: 30px;
+            box-shadow: 0 5px 15px rgba(227, 125, 147, 0.4);
+            z-index: 10;
+        }
+        .btn-si:hover { transform: scale(1.1); }
+        .btn-no {
+            background-color: #F5F5F5;
+            color: #777;
+            right: 20px;
+            top: 30px;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+        
+        .emoji-reaccion { font-size: 40px; height: 50px; margin-bottom: 10px; }
+        
+        .contenedor-flores {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 999; display: none;
+        }
+        .flor { position: absolute; top: -50px; font-size: 25px; animation: caer linear forwards; }
+        
+        @keyframes caer { to { transform: translateY(105vh) rotate(360deg); } }
+        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        
+        @keyframes aparecerSuave {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="pantalla-intro" class="pantalla-completa">
+        <div class="linea-dorada l1"></div>
+        <div class="linea-dorada l2"></div>
+        <div class="bloque-intro">
+            <div class="icono-intro">✉️✨</div>
+            <h2>Tienes una nueva invitación...</h2>
+            <!-- Cambiado para abrir la tarjeta directamente sin buscar música -->
+            <button class="btn-abrir" id="btn-abrir" onclick="abrirInvitacion()">Ver invitación ✨</button>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA INVITACIÓN -->
+    <div class="tarjeta" id="tarjeta-principal" style="display: none;">
+        <div class="linea-dorada l1"></div>
+        <div class="linea-dorada l2"></div>
+
+        <!-- PANTALLA INICIAL -->
+        <div class="contenido" id="pantalla-invitacion">
+            <div class="icono-principal">💄✨☕</div>
+            <h1>¿Y si vamos por un café?</h1>
+            <p class="subtitulo">Tengo una propuesta para ti... ☺️</p>
+            
+            <div id="emoji-reaccion" class="emoji-reaccion"></div>
+
+            <div class="zona-interactiva">
+                <button class="btn btn-si" id="btn-si">¡Sí, quiero! 💖</button>
+                <button class="btn btn-no" id="btn-no">No 💔</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE ÉXITO -->
+        <div class="contenido" id="pantalla-exito" style="display: none;">
+            <div class="icono-exito">🥰🌻🌹</div>
+            <h2>¡Sabía que sí querías! 🥰</h2>
+            <p class="subtitulo-final">Te la pasas embelleciendo a las personas... ¡pero hoy me toca consentirte a ti! ☺️🥰😍</p>
+        </div>
+    </div>
+
+    <div id="contenedor-flores" class="contenedor-flores"></div>
+
+    <script>
+        const pantallaIntro = document.getElementById('pantalla-intro');
+        const tarjetaPrincipal = document.getElementById('tarjeta-principal');
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const emojiReaccion = document.getElementById('emoji-reaccion');
+
+        const emojisMolestos = ['😠', '💔', '🥺', '🙄', '😤', '😢', '🙅‍♀️', '🥵'];
+        let indiceEmoji = 0;
+
+        // Función simplificada al 100% sin procesos de audio
+        function abrirInvitacion() {
+            pantallaIntro.style.display = 'none';
+            tarjetaPrincipal.style.display = 'block';
+        }
+
+        btnNo.addEventListener('mouseover', moverBotonNo);
+        btnNo.addEventListener('click', moverBotonNo);
+
+        function moverBotonNo() {
+            emojiReaccion.innerText = emojisMolestos[indiceEmoji];
+            indiceEmoji = (indiceEmoji + 1) % emojisMolestos.length;
+
+            const padding = 20;
+            const anchoTarjeta = tarjetaPrincipal.clientWidth - btnNo.clientWidth - (padding * 2);
+            const altoTarjeta = 120 - btnNo.clientHeight;
+
+            const nuevoX = Math.floor(Math.random() * anchoTarjeta) + padding;
+            const nuevoY = Math.floor(Math.random() * altoTarjeta);
+
+            btnNo.style.right = 'auto';
+            btnNo.style.left = `${nuevoX}px`;
+            btnNo.style.top = `${nuevoY}px`;
+        }
+
+        btnSi.addEventListener('click', function() {
+            document.getElementById('pantalla-invitacion').style.display = 'none';
+            document.getElementById('pantalla-exito').style.display = 'block';
+            
+            const contenedorFlores = document.getElementById('contenedor-flores');
+            contenedorFlores.style.display = 'block';
+            
+            const tiposFlores = ['🌻', '🌹', '🌸', '💐', '🌷', '🌼', '✨'];
+            
+            for (let i = 0; i < 60; i++) {
+                const flor = document.createElement('div');
+                flor.classList.add('flor');
+                flor.innerText = tiposFlores[Math.floor(Math.random() * tiposFlores.length)];
+                flor.style.left = `${Math.random() * 100}vw`;
+                flor.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                flor.style.animationDelay = `${Math.random() * 2}s`;
+                contenedorFlores.appendChild(flor);
+            }
+        });
+    </script>
+</body>
+</html>
